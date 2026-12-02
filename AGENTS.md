@@ -111,6 +111,11 @@ source is `app/sample_tests/`.
   test. Use `./testhub.sh start`.
 - **Never commit** `data/`, `data-*/`, `config.json`, `.venv/`, `.browsers/`,
   `.pw-ts/` or `.run/`. They are per-machine and already in `.gitignore`.
+- **Behind an HTTPS proxy (a domain), `site.public_url` is required.**
+  Without it, every button and form gets a CSRF 403 while pages still
+  load, so test with a POST (press Run), not a page load.
+  `site.behind_proxy` currently has no effect: waitress drops untrusted
+  `X-Forwarded-*` headers. See [docs/DOMAIN.md](docs/DOMAIN.md).
 
 ## Changing the hub itself (`app/`)
 
@@ -160,8 +165,8 @@ rsync -a --delete --exclude __pycache__ --exclude '*.pyc' --exclude .DS_Store \
 Then update the version named in the README. `docs/TESTHUB.md` is the
 upstream manual plus two local edits, which must be re-applied after
 copying it: the "Reading this in the laptop edition" note after its
-introduction, and its `docs/AWS.md` link turned into plain text (that file
-is not in this repository). Finish with `./testhub.sh unit-tests` and a
+introduction, and its link to the main project's AWS runbook turned into
+plain text (that runbook is not in this repository). Finish with `./testhub.sh unit-tests` and a
 Python + TypeScript sample run.
 
 **`testhub.sh` rules, each learned the hard way:**
@@ -226,5 +231,6 @@ across its releases, then capture them (`docs/images/`).
   key for writing tests.
 - [docs/TESTHUB.md](docs/TESTHUB.md): the full manual, written for lab
   installs (its first lines map lab paths to this repository).
+- [docs/DOMAIN.md](docs/DOMAIN.md): putting the hub on a domain with HTTPS.
 - [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md): vendored components and
   their licences.

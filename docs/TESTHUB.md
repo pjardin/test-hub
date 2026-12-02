@@ -101,6 +101,14 @@ sudo vi /opt/pw-testhub/config.json  # target.url, site.host
 Simplest form: set `site.host` to `0.0.0.0`, open the port in the security
 group / firewall, browse to `http://<machine>:8880/`.
 
+To give the hub **a domain of its own with HTTPS** (`https://your.domain/`,
+no load balancer, the IP address keeps working), follow
+**[`docs/DOMAIN.md`](DOMAIN.md)**: Caddy on the same machine, plus
+`site.public_url`. It was proven on EC2 with `test-hub.us` on 2026-09-25.
+`site.public_url` is the setting that lets buttons and forms pass the
+hub's CSRF check over HTTPS. `site.behind_proxy` has no effect under
+`serve` yet (its web server drops the proxy's headers); set both.
+
 To serve the hub **under your existing app's URL** —
 `https://app.example.com/testhub/` behind the same ALB and certificate —
 set `site.url_prefix`, `site.public_url` and `site.behind_proxy` and add an
@@ -108,9 +116,12 @@ ALB path rule. **`docs/AWS.md`** (in the main project) is the step-by-step for t
 deployed shape — one EC2 instance reached by IP; putting it behind a real
 domain/ALB (with OIDC/Cognito login) is noted there as a later add-on.
 
-**There is no login built in** — treat the hub like a CI admin page:
-restrict by network, or put ALB authentication in front (docs/AWS.md).
-Never expose it to the public internet.
+**There are no user accounts**, only an optional shared password
+(`site.password`, see *Locking the hub down*). Treat the hub like a CI
+admin page: restrict it by network, set the password, or put ALB
+authentication in front (docs/AWS.md). Anyone who can open it can run
+tests, so think twice before exposing it to the public internet without
+the password.
 
 ---
 
@@ -125,7 +136,11 @@ file is fine.
 {
   "site":   { "host": "127.0.0.1",      // 0.0.0.0 to serve the network
               "port": 8880,
-              "public_url": "" },        // display-only override
+              "public_url": "",          // behind an HTTPS proxy: "https://your.domain" --
+                                         // shown in the footer AND trusted for form posts (CSRF)
+              "url_prefix": "",          // "/testhub" to live under another site's path
+              "behind_proxy": false,     // trust X-Forwarded-*: no effect under serve yet (docs/DOMAIN.md)
+              "password": "" },          // optional shared password for the hub's pages
   "target": { "name": "My application",
               "url": "",                 // "" = built-in /demo/ page
               "version": "2.3.1" },      // stamped on every run -> charts

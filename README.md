@@ -102,6 +102,11 @@ so starting the hub starts the demo site and stopping it stops both.
 login by default**, and anyone who can open it can run tests. If you open it
 up, add a shared password: `"site": { "host": "0.0.0.0", "password": "…" }`.
 
+**On a real domain with HTTPS** (`https://your-domain/`, on a server):
+follow **[docs/DOMAIN.md](docs/DOMAIN.md)**. It covers DNS, the firewall,
+Caddy for the certificate, and the one setting the hub needs,
+`public_url`.
+
 ## The demo site: Acme Freight
 
 **http://127.0.0.1:8880/demo/freight/** is a freight company's website,
@@ -352,6 +357,8 @@ Start over from scratch with `./testhub.sh stop`, delete `data/`, then
 
 - **[docs/WRITING-TESTS.md](docs/WRITING-TESTS.md)**: the complete guide to
   writing tests and bringing an existing Playwright suite.
+- **[docs/DOMAIN.md](docs/DOMAIN.md)**: putting the hub on a domain with
+  HTTPS (DNS, firewall, Caddy, `public_url`).
 - **[docs/TESTHUB.md](docs/TESTHUB.md)**: the full manual (every page,
   load testing, security observation, metrics, schedules, storage). It is
   written for installed lab machines, so read `testhub <command>` there as

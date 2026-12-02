@@ -230,9 +230,12 @@ new build is deployed. Every run records it, and *Analytics* then answers
 
 ## Scaffolding from the terminal
 
+The first line makes a Python test; the second, with `--ts`, a TypeScript
+one:
+
 ```bash
-./testhub.sh manage new LOGIN-001 "Sign in"          # Python
-./testhub.sh manage new LOGIN-T01 "Sign in" --ts     # TypeScript
+./testhub.sh manage new LOGIN-001 "Sign in"
+./testhub.sh manage new LOGIN-T01 "Sign in" --ts
 ```
 
 This creates a working starter test and its settings file in the tests
